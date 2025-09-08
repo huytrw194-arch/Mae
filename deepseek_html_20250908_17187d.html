@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hướng dẫn Nhân Ma Trận</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+            background-color: #f5f7fa;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #3498db;
+        }
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .matrix-input {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .matrix-result {
+            flex: 2;
+            min-width: 300px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #3498db;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        .input-grid {
+            display: grid;
+            gap: 8px;
+            margin: 15px 0;
+        }
+        input {
+            width: 60px;
+            padding: 10px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+            margin-right: 10px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        .random-btn {
+            background-color: #9b59b6;
+        }
+        .random-btn:hover {
+            background-color: #8e44ad;
+        }
+        .calculate-btn {
+            background-color: #2ecc71;
+        }
+        .calculate-btn:hover {
+            background-color: #27ae60;
+        }
+        .error {
+            color: #e74c3c;
+            font-weight: bold;
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #fadbd8;
+            border-radius: 4px;
+            display: none;
+        }
+        .step {
+            margin: 15px 0;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-left: 4px solid #3498db;
+            border-radius: 4px;
+        }
+        table {
+            border-collapse: collapse;
+            margin: 15px 0;
+            display: inline-block;
+        }
+        td {
+            width: 50px;
+            height: 50px;
+            text-align: center;
+            border: 1px solid #ddd;
+            padding: 8px;
+            font-size: 16px;
+        }
+        .highlight {
+            background-color: #fff8e1;
+            font-weight: bold;
+        }
+        .result-cell {
+            background-color: #e3f2fd;
+        }
+        .explanation {
+            background-color: #f5f5f5;
+            padding: 12px;
+            border-radius: 4px;
+            margin: 10px 0;
+            font-family: monospace;
+        }
+        .dimension-inputs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        .dimension-inputs div {
+            display: flex;
+            flex-direction: column;
+        }
+        .dimension-inputs label {
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .dimension-inputs input {
+            width: 70px;
+        }
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Hướng dẫn Nhân hai Ma trận</h1>
+    
+    <div class="container">
+        <div class="matrix-input">
+            <h2>Nhập ma trận A</h2>
+            <div class="dimension-inputs">
+                <div>
+                    <label for="rowsA">Số hàng:</label>
+                    <input type="number" id="rowsA" min="1" max="6" value="2">
+                </div>
+                <div>
+                    <label for="colsA">Số cột:</label>
+                    <input type="number" id="colsA" min="1" max="6" value="2">
+                </div>
+            </div>
+            <div class="button-group">
+                <button onclick="createMatrixA()">Tạo ma trận A</button>
+                <button class="random-btn" onclick="generateRandomMatrixA()">Ma trận A ngẫu nhiên</button>
+            </div>
+            <div id="matrixA" class="input-grid"></div>
+            
+            <h2>Nhập ma trận B</h2>
+            <div class="dimension-inputs">
+                <div>
+                    <label for="rowsB">Số hàng:</label>
+                    <input type="number" id="rowsB" min="1" max="6" value="2">
+                </div>
+                <div>
+                    <label for="colsB">Số cột:</label>
+                    <input type="number" id="colsB" min="1" max="6" value="2">
+                </div>
+            </div>
+            <div class="button-group">
+                <button onclick="createMatrixB()">Tạo ma trận B</button>
+                <button class="random-btn" onclick="generateRandomMatrixB()">Ma trận B ngẫu nhiên</button>
+            </div>
+            <div id="matrixB" class="input-grid"></div>
+            
+            <button class="calculate-btn" onclick="multiplyMatrices()">Nhân ma trận</button>
+            <div id="error" class="error"></div>
+        </div>
+        
+        <div class="matrix-result">
+            <h2>Kết quả và Hướng dẫn</h2>
+            <div id="result"></div>
+        </div>
+    </div>
+
+    <script>
+        // Tạo ma trận A
+        function createMatrixA() {
+            const rows = parseInt(document.getElementById('rowsA').value);
+            const cols = parseInt(document.getElementById('colsA').value);
+            const container = document.getElementById('matrixA');
+            container.innerHTML = '';
+            container.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+            
+            for (let i = 0; i < rows; i++) {
+                for (let j = 0; j < cols; j++) {
+                    const input = document.createElement('input');
+                    input.type = 'number';
+                    input.id = `A-${i}-${j}`;
+                    input.value = i === j ? 1 : 0; // Giá trị mặc định là ma trận đơn vị
+                    container.appendChild(input);
+                }
+            }
+        }
+        
+        // Tạo ma trận B
+        function createMatrixB() {
+            const rows = parseInt(document.getElementById('rowsB').value);
+            const cols = parseInt(document.getElementById('colsB').value);
+            const container = document.getElementById('matrixB');
+            container.innerHTML = '';
+            container.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+            
+            for (let i = 0; i < rows; i++) {
+                for (let j = 0; j < cols; j++) {
+                    const input = document.createElement('input');
+                    input.type = 'number';
+                    input.id = `B-${i}-${j}`;
+                    input.value = i === j ? 1 : 0; // Giá trị mặc định là ma trận đơn vị
+                    container.appendChild(input);
+                }
+            }
+        }
+        
+        // Tạo ma trận A ngẫu nhiên
+        function generateRandomMatrixA() {
+            const rows = parseInt(document.getElementById('rowsA').value);
+            const cols = parseInt(document.getElementById('colsA').value);
+            const container = document.getElementById('matrixA');
+            container.innerHTML = '';
+            container.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+            
+            for (let i = 0; i < rows; i++) {
+                for (let j = 0; j < cols; j++) {
+                    const input = document.createElement('input');
+                    input.type = 'number';
+                    input.id = `A-${i}-${j}`;
+                    input.value = Math.floor(Math.random() * 10); // Giá trị ngẫu nhiên từ 0 đến 9
+                    container.appendChild(input);
+                }
+            }
+        }
+        
+        // Tạo ma trận B ngẫu nhiên
+        function generateRandomMatrixB() {
+            const rows = parseInt(document.getElementById('rowsB').value);
+            const cols = parseInt(document.getElementById('colsB').value);
+            const container = document.getElementById('matrixB');
+            container.innerHTML = '';
+            container.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+            
+            for (let i = 0; i < rows; i++) {
+                for (let j = 0; j < cols; j++) {
+                    const input = document.createElement('input');
+                    input.type = 'number';
+                    input.id = `B-${i}-${j}`;
+                    input.value = Math.floor(Math.random() * 10); // Giá trị ngẫu nhiên từ 0 đến 9
+                    container.appendChild(input);
+                }
+            }
+        }
+        
+        // Nhân hai ma trận
+        function multiplyMatrices() {
+            document.getElementById('error').textContent = '';
+            document.getElementById('error').style.display = 'none';
+            document.getElementById('result').innerHTML = '';
+            
+            const rowsA = parseInt(document.getElementById('rowsA').value);
+            const colsA = parseInt(document.getElementById('colsA').value);
+            const rowsB = parseInt(document.getElementById('rowsB').value);
+            const colsB = parseInt(document.getElementById('colsB').value);
+            
+            // Kiểm tra điều kiện nhân ma trận
+            if (colsA !== rowsB) {
+                const errorDiv = document.getElementById('error');
+                errorDiv.textContent = 
+                    'Lỗi: Số cột của ma trận A phải bằng số hàng của ma trận B!';
+                errorDiv.style.display = 'block';
+                return;
+            }
+            
+            // Lấy giá trị từ ma trận A
+            const matrixA = [];
+            for (let i = 0; i < rowsA; i++) {
+                matrixA[i] = [];
+                for (let j = 0; j < colsA; j++) {
+                    matrixA[i][j] = parseFloat(document.getElementById(`A-${i}-${j}`).value) || 0;
+                }
+            }
+            
+            // Lấy giá trị từ ma trận B
+            const matrixB = [];
+            for (let i = 0; i < rowsB; i++) {
+                matrixB[i] = [];
+                for (let j = 0; j < colsB; j++) {
+                    matrixB[i][j] = parseFloat(document.getElementById(`B-${i}-${j}`).value) || 0;
+                }
+            }
+            
+            // Tính kết quả và hiển thị các bước
+            const resultContainer = document.getElementById('result');
+            resultContainer.innerHTML = '<h3>Ma trận A:</h3>' + renderMatrix(matrixA) +
+                                       '<h3>Ma trận B:</h3>' + renderMatrix(matrixB) +
+                                       '<h3>Quá trình tính toán:</h3>';
+            
+            // Tạo ma trận kết quả
+            const resultMatrix = [];
+            for (let i = 0; i < rowsA; i++) {
+                resultMatrix[i] = [];
+                for (let j = 0; j < colsB; j++) {
+                    resultMatrix[i][j] = 0;
+                }
+            }
+            
+            // Hiển thị từng bước tính toán
+            for (let i = 0; i < rowsA; i++) {
+                for (let j = 0; j < colsB; j++) {
+                    let stepHtml = `<div class="step"><h4>Tính phần tử C[${i+1}][${j+1}]:</h4>`;
+                    stepHtml += `<div class="explanation">C[${i+1}][${j+1}] = `;
+                    
+                    let calculationSteps = [];
+                    for (let k = 0; k < colsA; k++) {
+                        calculationSteps.push(`A[${i+1}][${k+1}] * B[${k+1}][${j+1}] = ${matrixA[i][k]} × ${matrixB[k][j]}`);
+                        resultMatrix[i][j] += matrixA[i][k] * matrixB[k][j];
+                    }
+                    
+                    stepHtml += calculationSteps.join(' + ') + ` = ${resultMatrix[i][j]}</div>`;
+                    
+                    // Hiển thị ma trận với phần tử đang tính được đánh dấu
+                    stepHtml += `<div>Ma trận kết quả tại bước này:</div>`;
+                    stepHtml += renderMatrixWithHighlight(resultMatrix, i, j);
+                    
+                    stepHtml += `</div>`;
+                    resultContainer.innerHTML += stepHtml;
+                }
+            }
+            
+            // Hiển thị kết quả cuối cùng
+            resultContainer.innerHTML += `<h3>Kết quả cuối cùng (Ma trận C = A × B):</h3>`;
+            resultContainer.innerHTML += renderMatrix(resultMatrix);
+        }
+        
+        // Hiển thị ma trận
+        function renderMatrix(matrix) {
+            if (!matrix || matrix.length === 0) return '';
+            
+            let html = '<table>';
+            for (let i = 0; i < matrix.length; i++) {
+                html += '<tr>';
+                for (let j = 0; j < matrix[0].length; j++) {
+                    html += `<td>${matrix[i][j]}</td>`;
+                }
+                html += '</tr>';
+            }
+            html += '</table>';
+            return html;
+        }
+        
+        // Hiển thị ma trận với ô được đánh dấu
+        function renderMatrixWithHighlight(matrix, highlightRow, highlightCol) {
+            if (!matrix || matrix.length === 0) return '';
+            
+            let html = '<table>';
+            for (let i = 0; i < matrix.length; i++) {
+                html += '<tr>';
+                for (let j = 0; j < matrix[0].length; j++) {
+                    if (i === highlightRow && j === highlightCol) {
+                        html += `<td class="result-cell highlight">${matrix[i][j]}</td>`;
+                    } else if (i <= highlightRow && (i < highlightRow || j <= highlightCol)) {
+                        html += `<td class="result-cell">${matrix[i][j]}</td>`;
+                    } else {
+                        html += `<td>0</td>`;
+                    }
+                }
+                html += '</tr>';
+            }
+            html += '</table>';
+            return html;
+        }
+        
+        // Khởi tạo ma trận mặc định khi trang được tải
+        window.onload = function() {
+            createMatrixA();
+            createMatrixB();
+        };
+    </script>
+</body>
+</html>
